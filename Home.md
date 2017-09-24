@@ -1,6 +1,6 @@
 # Ganja.js Wiki
 
-Read on for some background information, motivation on design choices, roadmap and as I get to it perhaps some extra background information or a guide to available literature.
+Read on for some background information, motivation on design choices, roadmap and as I get to it perhaps some extra generic GA information or a guide to available literature.
 
 ## Roadmap
 
@@ -13,13 +13,13 @@ Read on for some background information, motivation on design choices, roadmap a
 
 Ganja.js differs greatly in architecture when compared to other Geometric Algebra implementations (like for example versor.js). These other implementations (typically originaly modeled for c++) often provide in many classes, strictly typed multivectors, and heaps of generated code. These choices are imho not ideal for a JIT language like javascript, and as a result ganja.js provides a different and unified approach counting on current (and future) JIT optimisation techniques to select, compile and optimize specific code as required by a given application or even data-set.
 
-As a result, Ganja.js provides in a very compact (yet complete) implementation that is well suited for use on the web. A large part of ganja.js internals are doing symbolic math resulting in javascript code that ultimately provides in the desired Algebra implementation. 
+As a result, Ganja.js provides in a very compact (yet complete) implementation that is well suited for use on the web. A large part of ganja.js internals are doing symbolic math resulting in javascript code that ultimately provides in the desired (Numerical) Algebra implementation. 
 
-The design of Ganja.js is a *top-down* and reflects as such the ideology behind Geometric Algebra itself. One ring to rule them all. 
+The design of Ganja.js is *top-down* and reflects as such the ideology behind Geometric Algebra itself. One ring to rule them all. 
 
 ## Degenerate Metric. 
 
-Correct handling of the degenerate metric (enabling Euclidean PGA) was one of the prerequisites for ganja.js. As a result, it's duality operator is non-metric, and afaik, ganja.js is the only javascript GA implementation that provides this functionality.
+Correct handling of the degenerate metric (enabling Euclidean PGA) was one of the prerequisites for ganja.js. As a result, it's duality operator is non-metric, and GA formulas dependant on an invertible pseudo scalar are modified to work without, afaik, ganja.js is the only javascript GA implementation that provides this functionality.
 
 Classic texts in the area of GA have typically ignored the degenrate metric as inconvenient, but it's use for PGA is an absolute must. We refer the reader to the *excellent* work of Charles Gunn for further details.
 
