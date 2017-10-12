@@ -23,9 +23,27 @@ Correct handling of the degenerate metric (enabling Euclidean PGA) was one of th
 
 Classic texts in the area of GA have typically ignored the degenrate metric as inconvenient, but it's use for PGA is an absolute must. We refer the reader to the *excellent* work of Charles Gunn for further details.
 
+Ganja.js currently also supports using a custom Cayley table, allowing for exotic combinations. (in the examples, you'll find an automatic differentiation example that calculates numerically accurate 1st, 2nd, 3rd, .. degree derivatives of any polynomial function using such a custom (hyperreal ?) Algebra.
+
+On my checklist still is to investigate how some of these other interesting algebra's could be formulated by using
+a metric where basis generators are allowed to square to other generators and not just 1,-1 or zero.
+```javascript
+// first basis vector squares to second basis vector. second basis vector squares to 0. 
+Algebra({ basis:['1','e1','e2'], metric:['e2',0] }); 
+```
+which could generate the following Cayley table :
+```
+  1  e1  e2
+ e1  e2   0
+ e2   0   0 
+```
+Which can be used to calculate 1st and 2nd derivatives in automatic differentiation.
+
 ## Matrix Free inverses.
 
 Ganja.js provides in matrix-free inverses for all metric signatures up to 5D. (I'm not aware of any other javascript GA implementations that have this feature). Inverses are good to have. Not having to go over 8x8 or 16x16 or 32x32 matrices is desirable.
+
+For degenerate metrics where an inverse obviously does not exist for ideal elements, it could be interesting to investigate what the (if any) geometric meaning is of the matrix pseudo-inverse on the matrix form of a multivector. 
 
 ## Syntax over Performance
 
