@@ -71,7 +71,7 @@ It will turn any javascript source :
 ()=>{result=thing**2+(1e3); /* comment */}
 ```
 into an array of tokens (whitespace=0,string-literal=1,blade-literal=2,numeric-literal=3,punctuator=4,identifier=5)
-```
+```json
 [[4,"("],
 [4,")"],
 [4,"=>"],
@@ -91,3 +91,40 @@ into an array of tokens (whitespace=0,string-literal=1,blade-literal=2,numeric-l
 [4,"}"]]
 ```
 The only gotcha is dealing with regular expressions. There's no way at the tokenize level to distinguish a regex literal from a division. To get around the problem, when you use a regular expressions inside a function that is to be translated by ganja.js make sure it's preceded by a '('. This trick automatically covers many of the use cases for regular expressions like **.match(/.../)**, **.test(/.../)**, etc .. 
+
+The known constructs in this array are now transformed by ganja.js (the unknown ones are left unmodified). The result is a new array :
+
+```json
+[
+ [[2,"("],[2,")"]],
+ [4,"=>"],
+ [4,"{"],
+ [5,"result"],
+ [4,"="],
+ [
+   [1,"this.Add("],
+   [
+     [1,"this.Pow("],
+     [5,"thing"],
+     [1,","],
+     [3,"2"],
+     [1,")"]
+   ],
+   [1,","],
+   [
+     [2,"("],
+     [2,"this.Coeff(1,1)"],
+     [2,")"]
+   ],
+   [1,")"]
+ ],
+ [4,";"],
+ [0," "],
+ [0,"/* comment */"],
+ [4,"}"]
+]
+```
+Which is then collapsed into the translated function :
+```javascript
+()=>{result=this.Add(this.Pow(thing,2),(this.Coeff(1,1))); /* comment */}
+```
