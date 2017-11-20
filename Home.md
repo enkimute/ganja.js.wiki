@@ -5,7 +5,11 @@ Read on for some background information, motivation on design choices, roadmap a
 ## Roadmap
 
 * 0.4 : **Prototype** - extend on PGA2D, PGA3D, CGA2D and CGA3D examples and adjust features and API as required.
+
+*CGA2D samples and vis implemented*
 * 0.5 : **Optimization** - test mixed mode (several subalgebra's interoperating) - allows space reduction for e.g. vector lists.
+
+*mix mode currently implemented*
 * 0.6 : **Optimization** - Basic optimisations on AST (avoid creating to many inbetween multivectors)
 * 0.7 : **Optimization** - GPU and Threading
 
