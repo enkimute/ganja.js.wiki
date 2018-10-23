@@ -16,7 +16,7 @@ Ganja.js hosts and integrates three big components :
 
 | component | function | varieties |
 |-----------|----------|-----------|
-| Generator | Generate algebra implementation | <UL><LI>precompiled, flat (-10D) <LI> graded (+10D)</UL> |
+| Generator | Generate algebra implementation | <UL><LI>precompiled, flat (-10D) <LI> graded (-32D)</UL> |
 | Translator| Translate dialects to JavaScript| <UL><LI>javascript (default)<LI>AsciiMath</UL>           |
 | Visualizer| Visualize algebraic elements    | <UL><LI>Canvas for 1D and 2D functions<LI>SVG for 2D PGA<LI>SVG for 3D PGA<LI>SVG for 2D CGA<LI>webGL for 3D PGA<LI>webGL for 3D CGA |
  
@@ -25,6 +25,20 @@ The algebra Generator creates an ES6 class implementing the generated algebra. (
 The translator can currently handle two dialects. Javascript with operator overloading and algebraic literals, and ascii-math. It is responsible for translating into compliant JS (using the calls provided by the Algebra class created by the generator). The translator is not dependent on the number of dimensions or metric and stays generically usable.
 
 The visualizer allows displaying algebraic elements. It has a so called parametric implementation for the most popular spaces (projective and conformal 2D and 3D), and is currently being extended with a generic OPNS/IPNS visualizer to help display objects in high-dimensional spaces or when a parametric evaluation is non trivial.
+
+## Flat vs Graded
+
+Ganja.js currently implements two Algebra generators. One produces flat (typed array) multivectors, and has fully unrolled and precompiled operators. This generator is used by default for all spaces of 6 or less dimensions.
+
+For high dimensional spaces, ganja.js switches to a sparse graded storage model and dynamic operators. This happens automatically when using spaces of 7 or more dimensions, or by passing in the 'graded' option when the Algebra is created.
+
+## Parametric vs Implicit visualisations
+
+For 2D PGA, 3D PGA, 2D CGA and 3D CGA ganja.js has parametric visualization modes that are capable of rendering all elements common to those spaces. (points, lines, planes, circles, spheres). These visualizer come with full camera control and interactivity.
+
+The SVG visualizer can be used for 2D PGA, 3D PGA and 2D CGA, while the webGL visualizer can be used for 3D PGA and 3D CGA.
+
+For other spaces, an implicit OPNS visualizer is available. It renders using sphere-tracing in webGL2 and does not require a parametric specification of your GA objects.   
 
 ## Degenerate Metric. 
 
