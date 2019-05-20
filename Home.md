@@ -46,6 +46,8 @@ Correct handling of the degenerate metric (enabling Euclidean PGA) was one of th
 
 Classic texts in the area of GA have typically ignored the degenerate metric as inconvenient, but it's use for PGA is an absolute must. We refer the reader to the *excellent* work of Charles Gunn for further details.
 
+[For example, his overview page on projective geometric algebra at researchgate.](https://www.researchgate.net/project/Projective-geometric-algebra)
+
 ## Custom Cayley table.
 
 Ganja.js currently also supports using a custom Cayley table, allowing for exotic combinations. (in the examples, you'll find an automatic differentiation example that calculates numerically accurate 1st, 2nd, 3rd, .. degree derivatives of any polynomial function using such a custom Algebra.
